@@ -1,0 +1,337 @@
+
+        :root {
+            --bg: #2f2608;
+            --surface: #3d300c;
+            --primary: #c99b35;
+            --accent: #e9d7b0;
+            --text: #f6eed5;
+            --muted: #c9b48d;
+            --radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, system-ui, sans-serif;
+            background: radial-gradient(circle at top, rgba(201,155,53,0.18), transparent 35%),
+                        radial-gradient(circle at bottom right, rgba(233,215,176,0.12), transparent 25%),
+                        var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 2rem 1.5rem 1rem;
+        }
+
+        .container {
+            width: min(1200px, calc(100% - 3rem));
+            margin: 0 auto;
+        }
+
+        .brand {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand h1 {
+            font-size: 1.25rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--text);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+            padding: 4rem 0 2rem;
+        }
+
+        .hero-copy h2 {
+            font-size: clamp(2.5rem, 4vw, 4rem);
+            max-width: 12ch;
+        }
+
+        .hero-copy p {
+            margin: 1.5rem 0 2rem;
+            max-width: 46ch;
+            color: var(--muted);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.95rem 1.8rem;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: var(--bg);
+            box-shadow: 0 20px 40px rgba(201,155,53,0.22);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(201,180,148,0.25);
+            color: var(--text);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 420px;
+            width: 520px; 
+            background: linear-gradient(180deg, rgba(201,155,53,0.12), rgba(47,38,8,0.95));
+            border-radius: var(--radius);
+            overflow: hidden;
+            /* box-shadow: 0 40px 90px rgba(0,0,0,0.25); */
+        }
+
+        .hero-visual::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(233,215,176,0.35), transparent 32%),
+                        radial-gradient(circle at bottom right, rgba(201,155,53,0.28), transparent 28%);
+        }
+
+        .hero-cards {
+            /* width: 490px; */
+            position: relative;
+            display: grid;
+            /* display: flex; */
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            padding: 2rem;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(61,48,10,0.9);
+            border: 1px solid rgba(201,180,148,0.15);
+            border-radius: 20px;
+            padding: 1.35rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .card strong {
+            display: block;
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: white;
+        }
+
+        .card span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+            color: var(--primary);
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+        }
+
+        .section h3 {
+            font-size: clamp(1.85rem, 2.4vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .section p {
+            max-width: 70ch;
+            color: var(--muted);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: rgba(61,48,10,0.92);
+            border: 1px solid rgba(201,180,148,0.14);
+            border-radius: 24px;
+            padding: 1.75rem;
+        }
+
+        .service-card h4 {
+            margin-bottom: 0.9rem;
+            font-size: 1.2rem;
+        }
+
+        .service-card p {
+            color: var(--muted);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            padding: 1.5rem;
+            border-radius: 22px;
+            border: 1px solid rgba(158,161,18,0.2);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .stat h4 {
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            color: var(--accent);
+        }
+
+        .stat p {
+            color: var(--muted);
+        }
+
+        .testimonial {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(61,48,10,0.95);
+            border: 1px solid rgba(201,180,148,0.14);
+            border-radius: 26px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "“";
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 4rem;
+            color: rgba(233,215,176,0.2);
+        }
+
+        .testimonial-card p {
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+
+        .author-details strong {
+            display: block;
+            color: white;
+        }
+
+        .footer {
+            padding: 2rem 0 3rem;
+            border-top: 1px solid rgba(201,180,148,0.18);
+            color: var(--muted);
+        }
+
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .footer a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: var(--text);
+        }
+
+        @media (max-width: 900px) {
+            .hero,
+            .testimonial {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .brand {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 1rem;
+            }
+        }
